@@ -1,0 +1,53 @@
+<section class="quote-wizard" [formGroup]="quoteForm">
+  <header class="quote-wizard__header">
+    <h2>Quote Wizard ({{ currentQuote.quoteId }})</h2>
+    <span class="quote-wizard__badge">{{ currentQuote.productLine | uppercase }}</span>
+  </header>
+
+  <div class="quote-wizard__grid">
+    <label>
+      Product Line
+      <select formControlName="productLine">
+        <option value="travel">Travel Direct (SG)</option>
+        <option value="motor">Motor Expert (SG)</option>
+      </select>
+    </label>
+
+    <label>
+      {{ quoteForm.get('productLine')?.value === 'motor' ? 'Vehicle Model / Reg' : 'Destination(s)' }}
+      <input type="text" formControlName="destinationOrVehicle" />
+    </label>
+
+    <label>
+      Start Date
+      <input type="date" formControlName="startDate" />
+    </label>
+
+    <label>
+      End Date
+      <input type="date" formControlName="endDate" />
+    </label>
+
+    <label>
+      {{ quoteForm.get('productLine')?.value === 'motor' ? 'Drivers' : 'Travelers' }}
+      <input type="number" min="1" max="10" formControlName="travelersOrDrivers" />
+    </label>
+
+    <label>
+      Coverage Tier
+      <select formControlName="tier">
+        <option *ngFor="let t of tiers" [value]="t">{{ t | titlecase }}</option>
+      </select>
+    </label>
+  </div>
+
+  <footer class="quote-wizard__footer">
+    <div class="quote-wizard__premium">
+      Estimated Premium:
+      <strong>SGD {{ currentQuote.estimatedPremiumSgd | number : '1.2-2' }}</strong>
+    </div>
+    <button type="button" (click)="proceedToApplication()">
+      Continue to Application
+    </button>
+  </footer>
+</section>

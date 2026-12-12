@@ -1,0 +1,60 @@
+<section class="claims-mgmt" *ngIf="journey$ | async as journey">
+  <header class="claims-mgmt__header">
+    <h2>Claims Management</h2>
+    <span *ngIf="journey.application.policyNumber; else noPolicy">
+      Active Policy: <strong>{{ journey.application.policyNumber }}</strong>
+    </span>
+    <ng-template #noPolicy>
+      <span class="claims-mgmt__hint">Bind a policy first to associate claims</span>
+    </ng-template>
+  </header>
+
+  <form [formGroup]="claimForm" (ngSubmit)="submitClaim()" class="claims-mgmt__form">
+    <div class="claims-mgmt__grid">
+      <label>
+        Incident Date
+        <input type="date" formControlName="incidentDate" />
+      </label>
+
+      <label>
+        Claim Category
+        <select formControlName="category">
+          <option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</option>
+        </select>
+      </label>
+
+      <label>
+        Claimed Amount (SGD)
+        <input type="number" min="1" formControlName="claimedAmountSgd" />
+      </label>
+    </div>
+
+    <label class="claims-mgmt__desc">
+      Incident Description
+      <input
+        type="text"
+        formControlName="description"
+        placeholder="Describe incident details..."
+      />
+    </label>
+
+    <div class="claims-mgmt__actions">
+      <button type="submit" [disabled]="!journey.application.policyNumber">
+        Submit Claim
+      </button>
+    </div>
+  </form>
+
+  <ul class="claims-mgmt__list" *ngIf="journey.claims.length">
+    <li *ngFor="let claim of journey.claims">
+      <div>
+        <strong>{{ claim.claimId }}</strong> · {{ claim.category | titlecase }} ({{ claim.incidentDate }})
+        <p>{{ claim.description }}</p>
+      </div>
+      <div class="claims-mgmt__amount">
+        <strong>SGD {{ claim.claimedAmountSgd | number : '1.2-2' }}</strong>
+        <span>{{ claim.status | uppercase }}</span>
+      </div>
+    </li>
+  </ul>
+</section>

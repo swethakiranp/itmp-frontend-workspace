@@ -1,0 +1,81 @@
+{
+  "name": "oe-quote-buy-travel-expert-asia-sg-quote-buy-travel-expert-asia-sg",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg",
+        "index": "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/src/index.html",
+        "browser": "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/src/favicon.ico",
+          "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/src/assets"
+        ],
+        "styles": [
+          "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "oe-quote-buy-travel-expert-asia-sg-quote-buy-travel-expert-asia-sg:build:production"
+        },
+        "development": {
+          "buildTarget": "oe-quote-buy-travel-expert-asia-sg-quote-buy-travel-expert-asia-sg:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "oe-quote-buy-travel-expert-asia-sg-quote-buy-travel-expert-asia-sg:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/oe/quote-buy-travel-expert-asia-sg/quote-buy-travel-expert-asia-sg/jest.config.ts"
+      }
+    }
+  }
+}

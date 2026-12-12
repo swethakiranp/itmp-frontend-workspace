@@ -1,0 +1,51 @@
+<section class="insurance-app" *ngIf="journey$ | async as journey">
+  <header class="insurance-app__header">
+    <h2>Insurance Application</h2>
+    <p>
+      Quote <strong>{{ journey.quote.quoteId }}</strong> ·
+      <strong>{{ journey.quote.destinationOrVehicle }}</strong> ·
+      <strong>SGD {{ journey.quote.estimatedPremiumSgd | number : '1.2-2' }}</strong>
+    </p>
+  </header>
+
+  <form [formGroup]="applicationForm" (ngSubmit)="submitApplication()">
+    <div class="insurance-app__grid">
+      <label>
+        Full Name (as on Passport / NRIC)
+        <input type="text" formControlName="applicantName" placeholder="e.g. Tan Wei Ming" />
+      </label>
+
+      <label>
+        Email Address
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+      </label>
+
+      <label>
+        Passport / NRIC Number
+        <input type="text" formControlName="passportOrNric" placeholder="S1234567A" />
+      </label>
+    </div>
+
+    <label class="insurance-app__declaration">
+      <input type="checkbox" formControlName="declaredPreExistingOrClaims" />
+      <span>
+        I am declaring a pre-existing medical condition, hazardous activity, or prior claim
+        (routes application to underwriter review).
+      </span>
+    </label>
+
+    <div class="insurance-app__status" *ngIf="journey.application.policyNumber || journey.underwriting.status === 'referred'">
+      <div *ngIf="journey.application.policyNumber">
+        Policy Issued: <strong>{{ journey.application.policyNumber }}</strong>
+      </div>
+      <div *ngIf="journey.underwriting.status === 'referred'">
+        Status: <strong>Referred to Underwriter</strong> — {{ journey.underwriting.notes }}
+      </div>
+    </div>
+
+    <footer class="insurance-app__actions">
+      <button type="button" class="secondary" (click)="backToQuote()">Back to Quote</button>
+      <button type="submit">Submit Application</button>
+    </footer>
+  </form>
+</section>

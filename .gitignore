@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+/node_modules
+/dist
+/tmp
+/out-tsc
+
+# Nx & Angular caches
+/.nx
+/.angular
+/coverage
+
+# Environment & IDE files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

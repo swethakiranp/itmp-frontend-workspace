@@ -1,0 +1,41 @@
+<section class="uw-dashboard" *ngIf="journey$ | async as journey">
+  <header class="uw-dashboard__header">
+    <h2>Underwriter Workbench</h2>
+    <span class="uw-dashboard__pill" [attr.data-status]="journey.underwriting.status">
+      {{ journey.underwriting.status | uppercase }}
+    </span>
+  </header>
+
+  <div class="uw-dashboard__summary">
+    <div><strong>Quote:</strong> {{ journey.quote.quoteId }} ({{ journey.quote.tier | titlecase }})</div>
+    <div><strong>Applicant:</strong> {{ journey.application.applicantName || 'Not submitted yet' }}</div>
+    <div>
+      <strong>Declaration Flagged:</strong>
+      {{ journey.application.declaredPreExistingOrClaims ? 'Yes (Referral)' : 'No' }}
+    </div>
+    <div><strong>Current Notes:</strong> {{ journey.underwriting.notes }}</div>
+  </div>
+
+  <form [formGroup]="reviewForm" class="uw-dashboard__form">
+    <label>
+      Underwriter Assessment Notes
+      <textarea
+        rows="2"
+        formControlName="notes"
+        placeholder="Enter risk assessment rationale..."
+      ></textarea>
+    </label>
+
+    <div class="uw-dashboard__actions">
+      <button type="button" class="approve" (click)="recordDecision('approved')">
+        Approve &amp; Bind Policy
+      </button>
+      <button type="button" class="refer" (click)="recordDecision('referred')">
+        Keep Referred
+      </button>
+      <button type="button" class="decline" (click)="recordDecision('declined')">
+        Decline Risk
+      </button>
+    </div>
+  </form>
+</section>

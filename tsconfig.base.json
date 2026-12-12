@@ -1,0 +1,36 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@itmp-frontend-workspace/policy-flow": [
+        "libs/shared/policy-flow/src/index.ts"
+      ],
+      "@itmp-frontend-workspace/quote-wizard": [
+        "libs/building-blocks/quote-wizard/src/index.ts"
+      ],
+      "@itmp-frontend-workspace/insurance-application": [
+        "libs/building-blocks/insurance-application/src/index.ts"
+      ],
+      "@itmp-frontend-workspace/underwriter-dashboard": [
+        "libs/building-blocks/underwriter-dashboard/src/index.ts"
+      ],
+      "@itmp-frontend-workspace/claims-management": [
+        "libs/building-blocks/claims-management/src/index.ts"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

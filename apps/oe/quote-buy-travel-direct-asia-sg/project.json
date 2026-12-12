@@ -1,0 +1,85 @@
+{
+  "name": "oe-quote-buy-travel-direct-asia-sg",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/oe/quote-buy-travel-direct-asia-sg/src",
+  "tags": ["scope:oe", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/oe/quote-buy-travel-direct-asia-sg",
+        "index": "apps/oe/quote-buy-travel-direct-asia-sg/src/index.html",
+        "main": "apps/oe/quote-buy-travel-direct-asia-sg/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/oe/quote-buy-travel-direct-asia-sg/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/oe/quote-buy-travel-direct-asia-sg/src/favicon.ico",
+          "apps/oe/quote-buy-travel-direct-asia-sg/src/assets"
+        ],
+        "styles": ["apps/oe/quote-buy-travel-direct-asia-sg/src/styles.scss"],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "outputHashing": "all"
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "local": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "sourceMap": true
+        },
+        "en": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "port": 4210
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "oe-quote-buy-travel-direct-asia-sg:build:production"
+        },
+        "development": {
+          "buildTarget": "oe-quote-buy-travel-direct-asia-sg:build:development"
+        },
+        "local": {
+          "buildTarget": "oe-quote-buy-travel-direct-asia-sg:build:local"
+        },
+        "en": {
+          "buildTarget": "oe-quote-buy-travel-direct-asia-sg:build:en"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "develop": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx serve oe-quote-buy-travel-direct-asia-sg --configuration=local --port=4210"
+      }
+    },
+    "generate-local": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo 'Local environment config generated for oe-quote-buy-travel-direct-asia-sg'"
+      }
+    }
+  }
+}
