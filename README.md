@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# itmp-frontend-workspace
-create angular app to work on migrate from angular 18 to latest versions
-=======
 # ITMP Frontend Workspace
 
 Angular 18 + Nx monorepo structured with a domain-driven building-block architecture covering the quote, application, underwriting, policy binding, and claims lifecycle, designed to support incremental migration toward Angular 22.
@@ -34,4 +30,3 @@ NX_DAEMON=false ./node_modules/.bin/nx build shared-policy-flow-policy-flow
 
 # Run unit tests for a project
 NX_DAEMON=false ./node_modules/.bin/nx test building-blocks-quote-wizard-quote-wizard
->>>>>>> 58ffa13 (feat(policy-flow): add quote, application, underwriting, and claims building blocks)
